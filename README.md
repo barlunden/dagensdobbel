@@ -54,6 +54,7 @@ npm run build    # ferdig side i dist/
 
 ## Det du oftast endrar
 
+- `src/roadmap.config.ts` – innhaldet på sida «Vegen vidare» (roadmap): punkt, status og «sist oppdatert»
 - `src/site.config.ts` – namn, undertittel, **Buy Me a Coffee-lenke**, kategorinamn
 - `src/instrument.config.ts` – stemmingar, eksempelinstrument, nøklar, standardstemming og lydfilnamn
 - `src/scripts/instrument.ts` – instrumentvalet (hugsa i nettlesaren) og val av lyd/PDF

@@ -249,3 +249,20 @@ tbody th[scope='row'], thead th:first-child { position: sticky; left: 0; backgro
 .lyd { display: flex; flex-direction: column; gap: 0.15rem; }
 .lyd__merke { margin: 0; font-size: 0.85rem; color: var(--dempa); }
 .instr-merknad { margin: 0; padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.9rem; background: color-mix(in srgb, var(--fokus) 16%, transparent); }
+
+/* ---------- Vegen vidare (roadmap) ---------- */
+.roadmap__dato { color: var(--dempa); font-size: 0.9rem; margin-top: -0.25rem; }
+.roadmap { margin-top: 2.25rem; --farge: var(--linje); }
+.roadmap--no { --farge: var(--fokus); }
+.roadmap--snart { --farge: var(--teknisk); }
+.roadmap--ide { --farge: var(--dempa); }
+.roadmap--ferdig { --farge: var(--lyrisk); }
+.roadmap h2 { border-left: 6px solid var(--farge); padding-left: 0.6rem; margin-bottom: 0.25rem; }
+.roadmap__under { color: var(--dempa); margin: 0 0 0.75rem; }
+.roadmap__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.roadmap__liste li { background: var(--flate); border: 1px solid var(--linje); border-radius: var(--radius); padding: 0.85rem 1.1rem; }
+.roadmap__liste h3 { font-size: 1.1rem; margin: 0 0 0.2rem; }
+.roadmap__liste p { margin: 0; color: var(--dempa); font-size: 0.95rem; }
+.roadmap--ferdig h3::before { content: '✓\00a0'; color: var(--farge); }
+.roadmap--ferdig .roadmap__liste li { background: transparent; }
+.fot .fot__liten { margin-top: -0.5rem; font-size: 0.9rem; }
