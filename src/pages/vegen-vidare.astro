@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import { ROADMAP, ROADMAP_OPPDATERT, ROADMAP_STATUS, type RoadmapStatus } from '../roadmap.config';
+
+const rekkjefolgje = Object.keys(ROADMAP_STATUS) as RoadmapStatus[];
+const grupper = rekkjefolgje
+  .map((s) => ({ s, ...ROADMAP_STATUS[s], punkt: ROADMAP.filter((p) => p.status === s) }))
+  .filter((g) => g.punkt.length > 0);
+
+const dato = new Date(ROADMAP_OPPDATERT + 'T12:00:00');
+const datoTekst = dato.toLocaleDateString('nn-NO', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  tittel="Vegen vidare"
+  skildring="Kva som skjer med Dagens Dobbel: kva som er ferdig, kva som er under arbeid og kva som kjem."
+  instrument={false}
+>
+  <h1>Vegen vidare</h1>
+  <p class="ingress">
+    Dagens Dobbel er under utvikling, men utviklinga skjer i rykk og napp. Det kan gå veker utan at noko skjer,
+    og så kjem det mykje på ein gong. Prosjektet er ikkje gløymt! Her ser du kva som er på gang.
+  </p>
+  <p class="roadmap__dato">Sist oppdatert <time datetime={ROADMAP_OPPDATERT}>{datoTekst}</time></p>
+
+  {grupper.map((g) => (
+    <section class={`roadmap roadmap--${g.s}`} aria-labelledby={`rm-${g.s}`}>
+      <h2 id={`rm-${g.s}`}>{g.namn}</h2>
+      <p class="roadmap__under">{g.under}</p>
+      <ul class="roadmap__liste">
+        {g.punkt.map((p) => (
+          <li>
+            <h3>{p.tittel}</h3>
+            {p.tekst && <p>{p.tekst}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="forklaring" aria-labelledby="tilbakemelding">
+    <h2 id="tilbakemelding">Har du tankar?</h2>
+    <p class="ingress">
+      Testar du sida og saknar noko, eller fann du ein feil? Sei ifrå, så kjem det kanskje på lista.
+      Elles: <a href={url('/')}>trekk ein dobbel</a> og øv vidare.
+    </p>
+  </section>
+</Base>

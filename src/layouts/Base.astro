@@ -36,6 +36,7 @@ const aktiv = (p: string) => (her === url(p) ? 'page' : undefined);
         <nav aria-label="Hovudmeny">
           <a href={url('/')} aria-current={aktiv('/')}>Trekk</a>
           <a href={url('ovingar/')} aria-current={aktiv('ovingar/')}>Alle øvingar</a>
+          <a href={url('vegen-vidare/')} aria-current={aktiv('vegen-vidare/')}>Vegen vidare</a>
         </nav>
       </div>
     </header>
@@ -48,6 +49,7 @@ const aktiv = (p: string) => (her === url(p) ? 'page' : undefined);
     <footer class="fot">
       <div class="omslag">
         <p>Dagens Dobbel er gratis og open for alle. Set du pris på det, kan du støtte vidare arbeid.</p>
+        <p class="fot__liten">Sida vert utvikla litt i rykk og napp. <a href={url('vegen-vidare/')}>Sjå kva som kjem</a>.</p>
         <a class="bmc" href={SITE.bmcUrl} target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">☕</span> Kjøp meg ein kaffi
         </a>
